@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spain & Portugal — 10-Day Family Itinerary</title>
+<meta name="claude:search" content="A one-page travel itinerary website for a 12-day family trip through Spain and Portugal by train and bus, from landing in Barcelona via Madrid and a night bus to Lisbon, Sintra and Cascais. Visitors jump between days to see each attraction’s theme, highlights and a link to photos, plus the travel legs, an estimated per-person and group budget in rupees including visa and food, a comparison with package tours, and group tips. Styled like blue-and-white azulejo tiles with postcard cards for each sight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F8FB; --surface:#FFFFFF; --ink:#13233F; --muted:#51607A;
+  --cobalt:#1F4E9C; --cobalt-soft:#DCE6F6; --saffron:#E8A317; --olive:#5E7A2E;
+  --line:#D5DDEA; --tile:#1F4E9C;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1626; --surface:#16213A; --ink:#E8EDF6; --muted:#A3B0C7;
+    --cobalt:#7FA6E8; --cobalt-soft:#22345A; --saffron:#F2B941; --olive:#A6C26B;
+    --line:#2A3A5C; --tile:#3B64A8; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1626; --surface:#16213A; --ink:#E8EDF6; --muted:#A3B0C7;
+  --cobalt:#7FA6E8; --cobalt-soft:#22345A; --saffron:#F2B941; --olive:#A6C26B;
+  --line:#2A3A5C; --tile:#3B64A8; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4rem);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1rem;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3{font-family:"Young Serif",Georgia,"Times New Roman",serif;font-weight:400;margin:0}
+a{color:var(--cobalt)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--saffron);outline-offset:2px;border-radius:4px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+
+/* Hero: azulejo band */
+.hero{position:relative;overflow:hidden;color:#fff;background:var(--tile)}
+.hero .tiles{position:absolute;inset:0;opacity:.22;
+  background-image:
+   radial-gradient(circle at 50% 50%, transparent 38%, #fff 39%, #fff 42%, transparent 43%),
+   linear-gradient(45deg, transparent 46%, #fff 47%, #fff 53%, transparent 54%),
+   linear-gradient(-45deg, transparent 46%, #fff 47%, #fff 53%, transparent 54%);
+  background-size:72px 72px}
+.hero .wrap{position:relative;padding-top:3.5rem;padding-bottom:2.5rem}
+.hero h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.02;max-width:14ch}
+.hero p{max-width:38rem;font-size:1.0625rem;margin:1rem 0 0;opacity:.95}
+.route{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.stop{background:#fff;color:#13233F;border-radius:999px;padding:.35rem .8rem;font-weight:500;font-size:.9rem;text-decoration:none}
+.leg{font-size:1.1rem;opacity:.9}
+.flag{margin-right:.25rem}
+
+/* Day nav */
+.daynav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.daynav .wrap{display:flex;gap:.4rem;overflow-x:auto;padding-top:.6rem;padding-bottom:.6rem;scrollbar-width:none}
+.daynav .wrap::-webkit-scrollbar{display:none}
+.daynav a{flex:0 0 auto;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:.3rem .75rem;font-size:.875rem;font-weight:500;white-space:nowrap}
+.daynav a.on{background:var(--cobalt);border-color:var(--cobalt);color:var(--surface)}
+
+/* Legs table */
+section{padding:2.5rem 0}
+.section-title{font-size:1.75rem;margin-bottom:1rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:34rem;background:var(--surface);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:.65rem .8rem;border-bottom:1px solid var(--line);font-size:.9375rem;vertical-align:top}
+th{background:var(--cobalt-soft);font-weight:700}
+.note{margin-top:.9rem;color:var(--muted);font-size:.9375rem}
+
+/* Days */
+.day{border-top:1px solid var(--line)}
+.dayhead{display:flex;gap:1rem;align-items:baseline;flex-wrap:wrap}
+.daynum{font-family:"Young Serif",Georgia,serif;font-size:3rem;line-height:1;color:var(--saffron)}
+.dayhead h2{font-size:clamp(1.4rem,4vw,1.9rem)}
+.city{color:var(--muted);font-weight:500;margin-top:.15rem}
+.travel{margin:1rem 0 0;display:inline-block;background:var(--cobalt-soft);color:var(--ink);padding:.45rem .8rem;border-radius:8px;font-size:.9375rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr));gap:1.1rem;margin-top:1.4rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.postcard{height:9rem;display:flex;align-items:flex-end;justify-content:space-between;padding:.8rem;position:relative;color:#fff}
+.postcard .emoji{font-size:3.2rem;line-height:1;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.postcard .stamp{font-size:.75rem;font-weight:700;background:rgba(255,255,255,.92);color:#13233F;padding:.2rem .5rem;border-radius:4px}
+.body{padding:1rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.body h3{font-size:1.2rem;line-height:1.2}
+.theme{align-self:flex-start;font-size:.8125rem;font-weight:500;color:var(--olive);border:1px solid currentColor;border-radius:999px;padding:.1rem .55rem}
+.body ul{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.9375rem}
+.body li{margin:.2rem 0}
+.photo{margin-top:auto;font-weight:500;font-size:.9375rem}
+
+
+.carousel{position:relative;height:12rem;background:var(--cobalt-soft)}
+.track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track>*{flex:0 0 100%;height:100%;scroll-snap-align:start}
+.track .postcard{height:100%}
+.slide{width:100%;object-fit:cover;display:block}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:2.2rem;height:2.2rem;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:#13233F;font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.nav.prev{left:.5rem}.nav.next{right:.5rem}
+.dots{position:absolute;bottom:.5rem;left:0;right:0;display:flex;justify-content:center;gap:.3rem}
+.dots span{width:.45rem;height:.45rem;border-radius:50%;background:rgba(255,255,255,.55)}
+.dots span.on{background:#fff}
+.brief{margin:0;font-size:.9375rem}
+.fact{margin:0;font-size:.9rem;color:var(--muted);background:var(--cobalt-soft);border-radius:8px;padding:.5rem .65rem}
+@media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
+
+.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center}
+.links .photo{margin-top:0}
+.ig{font-weight:500;font-size:.9375rem;color:var(--cobalt);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.15rem .6rem}
+/* Tips */
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
+.tip{background:var(--surface);border-left:4px solid var(--saffron);border-radius:8px;padding:.9rem 1rem}
+.tip b{display:block;margin-bottom:.25rem}
+.tip span{color:var(--muted);font-size:.9375rem}
+.sub{font-size:1.25rem;margin:2rem 0 .9rem}
+.budget td:nth-child(n+3){white-space:nowrap}
+.budget tr.total td{font-weight:700;background:var(--cobalt-soft)}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.875rem;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="tiles" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1>Spain & Portugal by rail and road</h1>
+    <p>Twelve days, 14–25 May 2027, seven of us, five places. Gaudí, royal palaces, flamenco, fairy-tale castles and the Atlantic coast.</p>
+    <nav class="route" aria-label="Route">
+      <a class="stop" href="#day-1"><span class="flag">🇪🇸</span>Barcelona</a><span class="leg" aria-hidden="true">🚄</span>
+      <a class="stop" href="#day-5">Madrid</a><span class="leg" aria-hidden="true">🚌</span>
+      <a class="stop" href="#day-7"><span class="flag">🇵🇹</span>Lisbon</a><span class="leg" aria-hidden="true">🚆</span>
+      <a class="stop" href="#day-9">Sintra</a><span class="leg" aria-hidden="true">🚆</span>
+      <a class="stop" href="#day-10">Cascais</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="daynav" aria-label="Days">
+  <div class="wrap" id="daynav"></div>
+</nav>
+
+<main>
+  <section id="travel">
+    <div class="wrap">
+      <h2 class="section-title">Getting between cities</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Leg</th><th>Mode</th><th>Time</th><th>Notes</th></tr></thead>
+          <tbody id="legs"></tbody>
+        </table>
+      </div>
+      <p class="note">⏰ Portugal is 1 hour behind Spain. Timetables change by season, so check close to your dates.</p>
+    </div>
+  </section>
+
+  <div id="days"></div>
+
+  <section id="budget" class="day">
+    <div class="wrap">
+      <h2 class="section-title">Estimated budget for 7</h2>
+      <p class="note" style="margin-top:0">Ranges for 7 travellers, 12 days (10 hotel nights + 1 night bus), at €1 ≈ ₹105. Checked against package tours and travel blogs (see the comparison below).</p>
+      <div class="scroll">
+        <table class="budget">
+          <thead><tr><th>Item</th><th>Basis</th><th>Per person</th><th>Group of 7</th></tr></thead>
+          <tbody>
+            <tr><td>Return flights</td><td>Hyderabad → Barcelona, Lisbon → Hyderabad, economy, one stop. Peak dates sit at the top of the range</td><td>₹65,000–1,00,000</td><td>₹4.6–7.0 lakh</td></tr>
+            <tr><td>Visa + insurance</td><td>Schengen fee €90 (ages 12+; €45 for ages 6–11), BLS (Spain’s visa centre) service charge about ₹1,800–2,800, travel insurance</td><td>₹14,500–16,000</td><td>₹1.0–1.1 lakh</td></tr>
+            <tr><td>Entry tickets</td><td>All paid attractions below</td><td>₹33,500–36,500</td><td>₹2.3–2.6 lakh</td></tr>
+            <tr><td>Stays</td><td>Two family apartments or suites (one per family), 3–4 star: Barcelona 4 nights, Madrid 1, Lisbon 5</td><td>₹51,000–68,000</td><td>₹3.6–4.7 lakh</td></tr>
+            <tr><td>City tourist tax</td><td>Charged per adult per night in Barcelona and Lisbon; younger teens are often exempt</td><td>₹3,000–5,000</td><td>₹0.2–0.35 lakh</td></tr>
+            <tr><td>Food</td><td>€35–45 a day for 12 days: simple breakfast, a set-menu lunch (menú del día), tapas or casual dinner</td><td>₹44,000–57,000</td><td>₹3.1–4.0 lakh</td></tr>
+            <tr><td>Intercity transport</td><td>Barcelona → Madrid train, Madrid → Lisbon night bus, airport and station transfers by minivan</td><td>₹10,500–14,250</td><td>₹0.7–1.0 lakh</td></tr>
+            <tr><td>Local transport</td><td>Metro 10-trip cards, Sintra and Cascais trains, Sintra hill bus, Tram 28, taxis</td><td>₹6,750–9,750</td><td>₹0.5–0.7 lakh</td></tr>
+            <tr class="total"><td>Total</td><td>About €2,170–2,920 per person</td><td>₹2.28–3.07 lakh</td><td>₹16.0–21.5 lakh</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Not included: shopping, optional extras and tips.</p>
+
+      <h3 class="sub">Compared with package tours</h3>
+      <div class="tips">
+        <div class="tip"><b>Escorted Spain + Portugal tour</b><span>Veena World lists about ₹3.35 lakh per person on twin sharing, plus 5% GST. That’s above the top of this plan, with less flexibility.</span></div>
+        <div class="tip"><b>Land-only packages</b><span>Pickyourtrail and TravelTriangle start around ₹1.2–1.5 lakh per person for 10–11 nights, usually without flights, visa, most meals or many entry tickets.</span></div>
+        <div class="tip"><b>This plan, without flights or visa</b><span>About ₹1.49–1.91 lakh per person, including every ticket, all food and family-sized stays.</span></div>
+      </div>
+
+      <h3 class="sub">Stays that suit families with kids 10+</h3>
+      <div class="tips">
+        <div class="tip"><b>Barcelona · 4 nights</b><span>Two-bedroom apartment-hotel in Eixample, close to Sagrada Família and the metro. About €200–260 per family per night.</span></div>
+        <div class="tip"><b>Madrid · 1 night</b><span>Family suites near Sol or Retiro, walkable to the Prado and Royal Palace. About €160–220 per family per night.</span></div>
+        <div class="tip"><b>Lisbon · 5 nights</b><span>Apartment in Baixa or Chiado, near Rossio (Sintra trains) and Cais do Sodré (Cascais trains). About €150–200 per family per night.</span></div>
+      </div>
+
+      <h3 class="sub">Entry tickets</h3>
+      <div class="scroll">
+        <table class="budget">
+          <thead><tr><th>Attraction</th><th>Per person</th><th>Group of 7</th></tr></thead>
+          <tbody>
+            <tr><td>Sagrada Família + tower</td><td>€36</td><td>€252</td></tr>
+            <tr><td>Park Güell</td><td>€18</td><td>€126</td></tr>
+            <tr><td>Casa Batlló (Blue)</td><td>€29–35</td><td>€220–245</td></tr>
+            <tr><td>Montjuïc cable car + castle</td><td>€20</td><td>€140</td></tr>
+            <tr><td>Royal Palace, Madrid</td><td>€14</td><td>€98</td></tr>
+            <tr><td>Prado Museum</td><td>€15 (under 18 free)</td><td>€60–105</td></tr>
+            <tr><td>Retiro rowing boat</td><td>about €2</td><td>€15</td></tr>
+            <tr><td>Bernabéu tour</td><td>€40</td><td>€280</td></tr>
+            <tr><td>Flamenco show with a drink</td><td>€50</td><td>€350</td></tr>
+            <tr><td>São Jorge Castle</td><td>€15</td><td>€105</td></tr>
+            <tr><td>Belém Tower</td><td>€8</td><td>€56</td></tr>
+            <tr><td>Jerónimos Monastery</td><td>€18</td><td>€126</td></tr>
+            <tr><td>Lisbon Oceanarium</td><td>€25</td><td>€175</td></tr>
+            <tr><td>Pena Palace (park + palace)</td><td>€20</td><td>€140</td></tr>
+            <tr><td>Moorish Castle</td><td>€12</td><td>€84</td></tr>
+            <tr><td>Quinta da Regaleira</td><td>€15 (€10 ages 6–17)</td><td>€85–105</td></tr>
+            <tr><td>Santa Justa Lift</td><td>about €6</td><td>€42</td></tr>
+            <tr><td>Free</td><td colspan="2">Barceloneta Beach, Gothic Quarter, Ciutadella Park, Temple of Debod, Boca do Inferno, Cascais beaches</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Prices change by season and booking site. Check official sites before booking.</p>
+    </div>
+  </section>
+
+  <section id="tips" class="day">
+    <div class="wrap">
+      <h2 class="section-title">Group tips</h2>
+      <div class="tips" id="tiplist"></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Photos load from Wikipedia and Wikimedia Commons and belong to their authors under their licences. Tap “Photos: Wikipedia” on any card for credits.</div></footer>
+
+<script>
+var CITY = {
+  "Barcelona": "linear-gradient(135deg,#C2410C,#E8A317)",
+  "Madrid":    "linear-gradient(135deg,#7F1D1D,#C2410C)",
+  "Lisbon":    "linear-gradient(135deg,#1F4E9C,#5B8DEF)",
+  "Sintra":    "linear-gradient(135deg,#3F6212,#84CC16)",
+  "Cascais":   "linear-gradient(135deg,#075985,#38BDF8)"
+};
+var W = "https://en.wikipedia.org/wiki/";
+
+var LEGS = [
+  ["Barcelona Airport → city","Aerobús, or a minivan taxi","~35 min","A pre-booked minivan fits 7 people plus luggage"],
+  ["Barcelona → Madrid","AVE / Iryo / Ouigo high-speed train","~2.5–3h","Book 4+3 seats around facing tables"],
+  ["Madrid → Lisbon","Night bus (ALSA / FlixBus)","~7–8h","Departs ~23:00–23:55, arrives ~6:15–7:45am; book 7 seats together"],
+  ["Lisbon → Sintra","Suburban train from Rossio","~40 min",""],
+  ["Lisbon → Cascais","Train from Cais do Sodré","~40 min","Coastal line along the river and ocean"],
+  ["Lisbon city → Airport","Metro red line, or a minivan taxi","~25 min","Minivan is easier with luggage for 7"]
+];
+
+var DAYS = [
+ {
+  "dt": "Fri 14 May",
+  "t": "Landing in Barcelona",
+  "c": "Barcelona",
+  "tr": "✈️ Land at Barcelona El Prat, then Aerobús or minivan to the hotel",
+  "s": [
+   {
+    "n": "Ciutadella Park & Arc de Triomf",
+    "e": "🌳",
+    "th": "Nature",
+    "w": "Parc_de_la_Ciutadella",
+    "b": "Barcelona’s central park, with a boating lake and a grand fountain.",
+    "f": "A young Gaudí helped design the Cascada fountain."
+   },
+   {
+    "n": "Dinner in El Born",
+    "e": "🍽️",
+    "th": "Culture & Food",
+    "w": "El_Born",
+    "b": "Medieval quarter of narrow lanes, small squares and tapas bars.",
+    "f": "Its basilica, Santa Maria del Mar, was built in just 54 years in the 1300s."
+   }
+  ]
+ },
+ {
+  "dt": "Sat 15 May",
+  "t": "Gaudí day",
+  "c": "Barcelona",
+  "tr": "",
+  "s": [
+   {
+    "n": "Sagrada Família",
+    "e": "⛪",
+    "th": "Architecture",
+    "w": "Sagrada_Família", "ig": "basilicasagradafamilia",
+    "b": "Gaudí’s basilica, with a forest-like interior and dazzling stained glass.",
+    "f": "Building started in 1882 and is still going."
+   },
+   {
+    "n": "Park Güell",
+    "e": "🦎",
+    "th": "Architecture",
+    "w": "Park_Güell", "ig": "parkguell",
+    "b": "Hillside park of mosaics, a dragon fountain and city views.",
+    "f": "It was planned as a luxury housing estate, but only two houses were built."
+   },
+   {
+    "n": "Gothic Quarter",
+    "e": "🏰",
+    "th": "Historic Monument",
+    "w": "Gothic_Quarter,_Barcelona",
+    "b": "The medieval heart of Barcelona, around the cathedral.",
+    "f": "Sections of the old Roman city walls still stand here."
+   }
+  ]
+ },
+ {
+  "dt": "Sun 16 May",
+  "t": "Gaudí house & Montjuïc",
+  "c": "Barcelona",
+  "tr": "",
+  "s": [
+   {
+    "n": "Casa Batlló",
+    "e": "🐉",
+    "th": "Architecture",
+    "w": "Casa_Batlló", "ig": "casabatllo",
+    "b": "Gaudí’s colourful house with wave-like balconies.",
+    "f": "The roof is said to be the back of the dragon slain by Saint George."
+   },
+   {
+    "n": "Montjuïc",
+    "e": "🚡",
+    "th": "City",
+    "w": "Montjuïc",
+    "b": "Hill with a cable car, a castle and the Magic Fountain.",
+    "f": "It held the main stadium of the 1992 Olympics."
+   }
+  ]
+ },
+ {
+  "dt": "Mon 17 May",
+  "t": "Beach day",
+  "c": "Barcelona",
+  "tr": "⚠️ Early night: 6–7am train tomorrow. Pre-book a minivan to Sants for about 5:30am",
+  "s": [
+   {
+    "n": "Barceloneta Beach",
+    "e": "🏖️",
+    "th": "Beach",
+    "w": "Barceloneta_Beach",
+    "b": "Lively city beach with a seafood promenade.",
+    "f": "Much of Barcelona’s beachfront was rebuilt for the 1992 Olympics."
+   },
+   {
+    "n": "Relaxed afternoon",
+    "e": "🧳",
+    "th": "City",
+    "w": "Barcelona",
+    "b": "Rest, pack and an easy dinner near the hotel.",
+    "f": "Spaniards rarely sit down to dinner before 9pm."
+   }
+  ]
+ },
+ {
+  "dt": "Tue 18 May",
+  "t": "Early train, then royal Madrid",
+  "c": "Madrid",
+  "tr": "🚄 ~6–7am high-speed train, Sants → Atocha (~2.5–3h). Leave bags at the hotel until check-in",
+  "s": [
+   {
+    "n": "Royal Palace",
+    "e": "👑",
+    "th": "Historic Monument",
+    "w": "Royal_Palace_of_Madrid",
+    "b": "The official royal residence, with lavish state rooms.",
+    "f": "It has about 3,400 rooms, making it one of Europe’s largest palaces."
+   },
+   {
+    "n": "Plaza Mayor & Mercado de San Miguel",
+    "e": "🥘",
+    "th": "Culture & Food",
+    "w": "Plaza_Mayor,_Madrid",
+    "b": "Grand 17th-century square beside a glass-and-iron food market.",
+    "f": "The square has hosted markets, bullfights and royal ceremonies."
+   },
+   {
+    "n": "Temple of Debod",
+    "e": "🌇",
+    "th": "Historic Monument",
+    "w": "Temple_of_Debod",
+    "b": "A genuine ancient Egyptian temple on a hilltop park.",
+    "f": "Egypt gave it to Spain for helping save temples from the Aswan Dam floods."
+   }
+  ]
+ },
+ {
+  "dt": "Wed 19 May",
+  "t": "Art, football, flamenco, then the night bus",
+  "c": "Madrid",
+  "tr": "🏨 Check out and store bags. 🚌 Night bus ~23:00–23:55 from Estación Sur to Lisbon (~7–8h)",
+  "s": [
+   {
+    "n": "Prado Museum",
+    "e": "🖼️",
+    "th": "Art & Museum",
+    "w": "Museo_del_Prado", "ig": "museoprado",
+    "b": "Spain’s great art museum: Velázquez, Goya, El Greco.",
+    "f": "Velázquez’s Las Meninas hangs here; under-18s get in free."
+   },
+   {
+    "n": "Retiro Park",
+    "e": "🚣",
+    "th": "Nature",
+    "w": "Buen_Retiro_Park",
+    "b": "Madrid’s favourite park, with rowing boats on the lake.",
+    "f": "Its Crystal Palace was built in 1887 to show exotic plants."
+   },
+   {
+    "n": "Santiago Bernabéu Tour",
+    "e": "🏟️",
+    "th": "City",
+    "w": "Santiago_Bernabéu_Stadium", "ig": "realmadrid",
+    "b": "Real Madrid’s stadium, with the trophy room and pitch-side views.",
+    "f": "The pitch can slide away and be stored under the stands."
+   },
+   {
+    "n": "Flamenco show",
+    "e": "💃",
+    "th": "Culture & Food",
+    "w": "Flamenco",
+    "b": "Passionate song, guitar and dance from Andalusia.",
+    "f": "UNESCO added flamenco to its cultural heritage list in 2010."
+   }
+  ]
+ },
+ {
+  "dt": "Thu 20 May",
+  "t": "Arrive by night bus, then historic Lisbon",
+  "c": "Lisbon",
+  "tr": "🚌 Arrive about 6:15–7:45am (Portugal is 1 hour behind). Early check-in, or book from the night before",
+  "s": [
+   {
+    "n": "Alfama & São Jorge Castle",
+    "e": "🏯",
+    "th": "Historic Monument",
+    "w": "Alfama",
+    "b": "Lisbon’s oldest quarter, below a hilltop Moorish castle.",
+    "f": "Alfama largely survived the great earthquake of 1755."
+   },
+   {
+    "n": "Bairro Alto & Time Out Market",
+    "e": "🍤",
+    "th": "Culture & Food",
+    "w": "Bairro_Alto",
+    "b": "Lively streets and a food hall with something for everyone.",
+    "f": "The food hall sits in Lisbon’s old Ribeira market building."
+   }
+  ]
+ },
+ {
+  "dt": "Fri 21 May",
+  "t": "Discoveries & ocean",
+  "c": "Lisbon",
+  "tr": "",
+  "s": [
+   {
+    "n": "Belém Tower",
+    "e": "🗼",
+    "th": "Historic Monument",
+    "w": "Belém_Tower",
+    "b": "Riverside fortress from the Age of Discovery.",
+    "f": "It was built in the early 1500s to guard the entrance to Lisbon’s harbour."
+   },
+   {
+    "n": "Jerónimos Monastery",
+    "e": "⛪",
+    "th": "Architecture",
+    "w": "Jerónimos_Monastery",
+    "b": "Ornate monastery with carved stone cloisters.",
+    "f": "Explorer Vasco da Gama is buried here."
+   },
+   {
+    "n": "Lisbon Oceanarium",
+    "e": "🐠",
+    "th": "Nature",
+    "w": "Lisbon_Oceanarium", "ig": "oceanariodelisboa",
+    "b": "One of Europe’s biggest aquariums.",
+    "f": "Its central tank holds about 5 million litres of seawater."
+   }
+  ]
+ },
+ {
+  "dt": "Sat 22 May",
+  "t": "A full day in Sintra",
+  "c": "Sintra",
+  "tr": "🚆 Early train from Rossio (~40 min), back in the evening",
+  "s": [
+   {
+    "n": "Pena Palace",
+    "e": "🏰",
+    "th": "Architecture",
+    "w": "Pena_Palace",
+    "b": "Colourful fairy-tale palace on a forested hilltop.",
+    "f": "It was built in the 1800s on the ruins of a monastery."
+   },
+   {
+    "n": "Moorish Castle",
+    "e": "🧱",
+    "th": "Historic Monument",
+    "w": "Castle_of_the_Moors",
+    "b": "Medieval walls snaking along a mountain ridge.",
+    "f": "The Moors built it more than 1,000 years ago."
+   },
+   {
+    "n": "Quinta da Regaleira",
+    "e": "🌀",
+    "th": "Architecture",
+    "w": "Quinta_da_Regaleira",
+    "b": "Mysterious estate of gardens, grottoes and tunnels.",
+    "f": "Its spiral Initiation Well drops 27 m and never held water."
+   }
+  ]
+ },
+ {
+  "dt": "Sun 23 May",
+  "t": "Cascais by the sea",
+  "c": "Cascais",
+  "tr": "🚆 Train from Cais do Sodré (~40 min), back in the evening",
+  "s": [
+   {
+    "n": "Boca do Inferno",
+    "e": "🌊",
+    "th": "Nature",
+    "w": "Boca_do_Inferno",
+    "b": "Sea cave where Atlantic waves crash into the cliffs.",
+    "f": "The name means “Hell’s Mouth”."
+   },
+   {
+    "n": "Cascais beaches & old town",
+    "e": "🌅",
+    "th": "Beach",
+    "w": "Cascais",
+    "b": "Seaside town with sandy coves and a seafront promenade.",
+    "f": "This fishing village became the royal family’s summer retreat in the 1870s."
+   }
+  ]
+ },
+ {
+  "dt": "Mon 24 May",
+  "t": "Lisbon’s grand centre",
+  "c": "Lisbon",
+  "tr": "",
+  "s": [
+   {
+    "n": "Praça do Comércio & Baixa",
+    "e": "🏛️",
+    "th": "City",
+    "w": "Praça_do_Comércio",
+    "b": "Huge riverside square with a triumphal arch.",
+    "f": "The royal palace stood here until the 1755 earthquake destroyed it."
+   },
+   {
+    "n": "Santa Justa Lift",
+    "e": "🛗",
+    "th": "Architecture",
+    "w": "Santa_Justa_Lift",
+    "b": "Neo-Gothic iron elevator with views over the old city.",
+    "f": "When it opened in 1902 it ran on steam."
+   },
+   {
+    "n": "Tram 28",
+    "e": "🚋",
+    "th": "City",
+    "w": "Lisbon_tramway_network",
+    "b": "Vintage yellow tram rattling up the hills.",
+    "f": "Lisbon’s electric trams have run since 1901."
+   }
+  ]
+ },
+ {
+  "dt": "Tue 25 May",
+  "t": "Fly home to Hyderabad",
+  "c": "Lisbon",
+  "tr": "🚐 Minivan or metro to the airport (~25 min). ✈️ Lisbon → Hyderabad, one stop",
+  "s": [
+   {
+    "n": "Last morning in Lisbon",
+    "e": "☕",
+    "th": "Culture & Food",
+    "w": "Pastel_de_nata",
+    "b": "A final pastel de nata before the airport.",
+    "f": "The custard tart recipe came from the monks of Jerónimos."
+   }
+  ]
+ }
+];
+
+var TIPS = [
+  ["Book early","Sagrada Família, Pena Palace, the Bernabéu tour, the flamenco show and the night bus sell out, especially in summer."],
+  ["Trains","Book Renfe (Spain) 30–60 days out for the best fares and seats together. Portuguese suburban trains need no booking."],
+  ["Madrid to Lisbon","There’s no direct train. The night bus saves a day and a hotel night. Store bags in Madrid during the last day and ask for early check-in in Lisbon."],
+  ["Luggage","A minivan taxi for station, bus and airport transfers is often cheaper than separate cabs for 7 people."],
+  ["Lisbon","The Lisboa Card covers the Sintra and Cascais trains and many entry fees."]
+];
+
+function el(tag, cls, html){var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+
+var legs=document.getElementById("legs");
+LEGS.forEach(function(r){legs.appendChild(el("tr",null,r.map(function(x){return "<td>"+esc(x)+"</td>";}).join("")));});
+
+var nav=document.getElementById("daynav"), days=document.getElementById("days");
+var n=0;
+DAYS.forEach(function(d){
+  if(!d.x) n++;
+  var id=d.x? d.x.toLowerCase() : "day-"+n;
+  var a=el("a",null,(d.x? d.x : "Day "+n)+" · "+esc(d.c)); a.href="#"+id; a.dataset.day=id; nav.appendChild(a);
+  var sec=el("section","day"); sec.id=id;
+  var w=el("div","wrap");
+  w.appendChild(el("div","dayhead",'<span class="daynum">'+(d.x? d.d : n)+'</span><div><h2>'+esc(d.t)+'</h2><div class="city">'+esc(d.dt)+' · '+esc(d.c)+'</div></div>'));
+  if(d.tr) w.appendChild(el("p","travel",esc(d.tr)));
+  var g=el("div","cards");
+  d.s.forEach(function(s){
+    var city=s.c||d.c;
+    var card=el("article","card");
+    var car=el("div","carousel");
+    var track=el("div","track");
+    var pc=el("div","postcard",'<span class="emoji" aria-hidden="true">'+s.e+'</span><span class="stamp">'+esc(city)+'</span>');
+    pc.style.background=CITY[city]||CITY.Lisbon;
+    track.appendChild(pc); car.appendChild(track);
+    car.dataset.title=s.w; car.dataset.name=s.n;
+    card.appendChild(car);
+    card.appendChild(el("div","body",
+      '<h3>'+esc(s.n)+'</h3><span class="theme">'+esc(s.th)+'</span>'+
+      '<p class="brief">'+esc(s.b)+'</p>'+
+      '<p class="fact"><span aria-hidden="true">💡</span> '+esc(s.f)+'</p>'+
+      '<div class="links"><a class="photo" href="'+W+encodeURI(s.w)+'" target="_blank" rel="noopener">Photos: Wikipedia ↗</a>'+
+      (s.ig? '<a class="ig" href="https://www.instagram.com/'+s.ig+'/" target="_blank" rel="noopener">📸 @'+esc(s.ig)+'</a>' : '')+'</div>'));
+    g.appendChild(card);
+  });
+  w.appendChild(g); sec.appendChild(w); days.appendChild(sec);
+});
+var bg=el("a",null,"Budget"); bg.href="#budget"; bg.dataset.day="budget"; nav.appendChild(bg);
+var t=el("a",null,"Tips"); t.href="#tips"; t.dataset.day="tips"; nav.appendChild(t);
+
+var tl=document.getElementById("tiplist");
+TIPS.forEach(function(x){tl.appendChild(el("div","tip","<b>"+esc(x[0])+"</b><span>"+esc(x[1])+"</span>"));});
+
+
+// ---- Image carousels (photos from Wikipedia / Wikimedia Commons, loaded in the browser) ----
+var SKIP=/\.svg|logo|map|flag|icon|coat_of_arms|locator|plan|diagram|signature|\.gif/i;
+function buildCarousel(car, urls){
+  if(!urls.length) return;
+  var track=car.querySelector(".track"); track.innerHTML="";
+  urls.forEach(function(u,i){
+    var img=document.createElement("img"); img.src=u; img.loading="lazy"; img.decoding="async";
+    img.alt=car.dataset.name+" photo "+(i+1); img.className="slide";
+    img.onerror=function(){ img.remove(); };
+    track.appendChild(img);
+  });
+  if(urls.length<2) return;
+  var prev=el("button","nav prev","‹"), next=el("button","nav next","›");
+  prev.setAttribute("aria-label","Previous photo"); next.setAttribute("aria-label","Next photo");
+  var dots=el("div","dots");
+  urls.forEach(function(_,i){ var d=el("span",i===0?"on":""); dots.appendChild(d); });
+  function go(dir){ track.scrollBy({left:dir*track.clientWidth,behavior:"smooth"}); }
+  prev.onclick=function(){go(-1)}; next.onclick=function(){go(1)};
+  track.addEventListener("scroll",function(){
+    var i=Math.round(track.scrollLeft/track.clientWidth);
+    [].forEach.call(dots.children,function(d,k){d.className=k===i?"on":"";});
+  },{passive:true});
+  car.appendChild(prev); car.appendChild(next); car.appendChild(dots);
+}
+function loadCarousel(car){
+  var url="https://en.wikipedia.org/api/rest_v1/page/media-list/"+encodeURIComponent(car.dataset.title);
+  fetch(url).then(function(r){return r.json();}).then(function(d){
+    var urls=(d.items||[]).filter(function(i){
+      return i.type==="image" && i.srcset && i.srcset.length && !SKIP.test(i.title||"");
+    }).slice(0,5).map(function(i){
+      var best=i.srcset[i.srcset.length-1].src;
+      return best.indexOf("//")===0 ? "https:"+best : best;
+    });
+    buildCarousel(car, urls);
+  }).catch(function(){ /* keep the postcard */ });
+}
+var cars=[].slice.call(document.querySelectorAll(".carousel"));
+if("IntersectionObserver" in window){
+  var cio=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ cio.unobserve(e.target); loadCarousel(e.target); } });
+  },{rootMargin:"400px 0px"});
+  cars.forEach(function(c){cio.observe(c);});
+} else { cars.forEach(loadCarousel); }
+
+// Highlight current day in nav
+var links=[].slice.call(nav.querySelectorAll("a"));
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(l){
+          var on=l.dataset.day===en.target.id; l.classList.toggle("on",on);
+          if(on){ nav.scrollLeft = l.offsetLeft - (nav.clientWidth - l.offsetWidth)/2; }
+        });
+      }
+    });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  document.querySelectorAll(".day").forEach(function(s){io.observe(s);});
+}
+</script>
+</body>
+</html>
