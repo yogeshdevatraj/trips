@@ -65,6 +65,14 @@ section{padding:2.5rem 0}
 table{border-collapse:collapse;width:100%;min-width:34rem;background:var(--surface);border-radius:12px;overflow:hidden}
 th,td{text-align:left;padding:.65rem .8rem;border-bottom:1px solid var(--line);font-size:.9375rem;vertical-align:top}
 th{background:var(--cobalt-soft);font-weight:700}
+.legcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:1rem;margin-bottom:2rem}
+.legcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.4rem}
+.legcard .when{font-size:.8125rem;font-weight:700;color:var(--olive)}
+.legcard h3{font-size:1.15rem;line-height:1.2}
+.legcard .mode{font-size:2rem;line-height:1}
+.legcard .time{display:inline-block;align-self:flex-start;background:var(--cobalt-soft);color:#13233F;border-radius:999px;padding:.1rem .6rem;font-size:.8125rem;font-weight:700}
+.legcard p{margin:0;color:var(--muted);font-size:.9375rem}
+.subtitle{font-size:1.2rem;margin-bottom:.8rem}
 .note{margin-top:.9rem;color:var(--muted);font-size:.9375rem}
 
 /* Days */
@@ -138,9 +146,11 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.875rem;text-align:cente
 </nav>
 
 <main>
-  <section id="travel">
+  <section id="travel" class="day">
     <div class="wrap">
-      <h2 class="section-title">Getting between cities</h2>
+      <h2 class="section-title">Transport: getting between cities</h2>
+      <div class="legcards" id="legcards"></div>
+      <h3 class="subtitle">All transfers at a glance</h3>
       <div class="scroll">
         <table>
           <thead><tr><th>Leg</th><th>Mode</th><th>Time</th><th>Notes</th></tr></thead>
@@ -599,6 +609,14 @@ function el(tag, cls, html){var e=document.createElement(tag); if(cls) e.classNa
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
 
 var legs=document.getElementById("legs");
+var MAIN=[
+ ["🚄","Day 5 · Morning","Barcelona → Madrid","~2.5–3h","High-speed train (AVE, Iryo or Ouigo) from Sants to Atocha, leaving ~6–7am. Book 4+3 seats around facing tables, and leave bags at the Madrid hotel until check-in."],
+ ["🚌","Day 6 · Night","Madrid → Lisbon","~7–8h","Night bus (ALSA or FlixBus) from Estación Sur, departing ~23:00–23:55 and arriving ~6:15–7:45am. Book 7 seats together. Portugal is 1 hour behind Spain."],
+ ["🚆","Day 9","Lisbon → Sintra","~40 min","Suburban train from Rossio, early, and back in the evening."],
+ ["🚆","Day 10","Lisbon → Cascais","~40 min","Train from Cais do Sodré along the coastal line, back in the evening."]
+];
+var lc=document.getElementById("legcards");
+MAIN.forEach(function(m){lc.appendChild(el("article","legcard",'<span class="mode" aria-hidden="true">'+m[0]+'</span><span class="when">'+esc(m[1])+'</span><h3>'+esc(m[2])+'</h3><span class="time">'+esc(m[3])+'</span><p>'+esc(m[4])+'</p>'));});
 LEGS.forEach(function(r){legs.appendChild(el("tr",null,r.map(function(x){return "<td>"+esc(x)+"</td>";}).join("")));});
 
 var nav=document.getElementById("daynav"), days=document.getElementById("days");
@@ -632,6 +650,7 @@ DAYS.forEach(function(d){
   });
   w.appendChild(g); sec.appendChild(w); days.appendChild(sec);
 });
+var tp=el("a",null,"Transport"); tp.href="#travel"; tp.dataset.day="travel"; nav.insertBefore(tp,nav.firstChild);
 var bg=el("a",null,"Budget"); bg.href="#budget"; bg.dataset.day="budget"; nav.appendChild(bg);
 var t=el("a",null,"Tips"); t.href="#tips"; t.dataset.day="tips"; nav.appendChild(t);
 
