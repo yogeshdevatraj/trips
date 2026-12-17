@@ -103,10 +103,13 @@ th{background:var(--cobalt-soft);font-weight:700}
 .track .postcard{height:100%}
 .slide{width:100%;object-fit:cover;display:block}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:2.8rem;height:2.8rem;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:#13233F;font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.nav[hidden]{display:none}
 .nav.prev{left:.5rem}.nav.next{right:.5rem}
+.nav{transition:opacity .15s}
+@media (hover:hover){.nav{opacity:0}.carousel:hover .nav,.carousel:focus-within .nav{opacity:1}}
 .dots{position:absolute;bottom:.5rem;left:0;right:0;display:flex;justify-content:center;gap:.3rem}
-.dots span{width:.45rem;height:.45rem;border-radius:50%;background:rgba(255,255,255,.55)}
-.dots span.on{background:#fff}
+.dots button{width:.55rem;height:.55rem;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer;box-shadow:0 0 3px rgba(0,0,0,.4)}
+.dots button.on{background:#fff;transform:scale(1.25)}
 .brief{margin:0;font-size:.9375rem}
 .fact{margin:0;font-size:.9rem;color:var(--muted);background:var(--cobalt-soft);border-radius:8px;padding:.5rem .65rem}
 @media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
@@ -672,16 +675,30 @@ function buildCarousel(car, urls){
   });
   if(urls.length<2) return;
   var prev=el("button","nav prev","‹"), next=el("button","nav next","›");
+  prev.type=next.type="button";
   prev.setAttribute("aria-label","Previous photo"); next.setAttribute("aria-label","Next photo");
   var dots=el("div","dots");
-  urls.forEach(function(_,i){ var d=el("span",i===0?"on":""); dots.appendChild(d); });
-  function go(dir){ track.scrollBy({left:dir*track.clientWidth,behavior:"smooth"}); }
-  prev.onclick=function(){go(-1)}; next.onclick=function(){go(1)};
-  track.addEventListener("scroll",function(){
-    var i=Math.round(track.scrollLeft/track.clientWidth);
+  urls.forEach(function(_,i){
+    var d=el("button",i===0?"on":""); d.type="button"; d.setAttribute("aria-label","Photo "+(i+1));
+    d.onclick=function(){ track.scrollTo({left:i*track.clientWidth,behavior:"smooth"}); };
+    dots.appendChild(d);
+  });
+  function idx(){ return Math.round(track.scrollLeft/track.clientWidth); }
+  function update(){
+    var n=track.children.length, i=idx();
+    prev.hidden=i<=0; next.hidden=i>=n-1;
     [].forEach.call(dots.children,function(d,k){d.className=k===i?"on":"";});
-  },{passive:true});
+  }
+  function go(dir){ track.scrollTo({left:(idx()+dir)*track.clientWidth,behavior:"smooth"}); }
+  prev.onclick=function(){go(-1)}; next.onclick=function(){go(1)};
+  track.tabIndex=0; track.setAttribute("aria-label",car.dataset.name+" photos");
+  track.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"){e.preventDefault();go(1);} else if(e.key==="ArrowLeft"){e.preventDefault();go(-1);}
+  });
+  track.addEventListener("scroll",update,{passive:true});
+  window.addEventListener("resize",update);
   car.appendChild(prev); car.appendChild(next); car.appendChild(dots);
+  update();
 }
 function loadCarousel(car){
   var url="https://en.wikipedia.org/api/rest_v1/page/media-list/"+encodeURIComponent(car.dataset.title);
